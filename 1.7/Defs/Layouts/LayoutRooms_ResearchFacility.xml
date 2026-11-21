@@ -94,6 +94,35 @@
   </LayoutRoomDef>
 
   <LayoutRoomDef>
+    <defName>NAT_AncientMachineRoom</defName>
+    <isValidPlayerSpawnRoom>false</isValidPlayerSpawnRoom>
+    <minSingleRectWidth>8</minSingleRectWidth>
+    <minSingleRectHeight>8</minSingleRectHeight>
+    <areaSizeRange>64~150</areaSizeRange>
+    <requiresSingleRectRoom>true</requiresSingleRectRoom>
+    <canBeInMixedRoom>true</canBeInMixedRoom>
+    <roomContentsWorkerType>NAT.RoomContents_AncientMachineRoom</roomContentsWorkerType>
+    <prefabs>
+      <NAT_SealedCargo>
+        <countRange>0~1</countRange>
+      </NAT_SealedCargo>
+      <NAT_SealedSafe_Edge>
+        <minMaxRange>1~1</minMaxRange>
+        <countRange>1~1</countRange>
+        <ensureNoBlocks>false</ensureNoBlocks>
+      </NAT_SealedSafe_Edge>
+    </prefabs>
+    <parts>
+      <NAT_CornerNailTurret>
+        <countRange>1~2</countRange>
+      </NAT_CornerNailTurret>
+    </parts>
+    <floorTypes>
+      <li>AncienConcrete</li>
+    </floorTypes>
+  </LayoutRoomDef>
+
+  <LayoutRoomDef>
     <defName>NAT_ResearchCenterRoom</defName>
     <isValidPlayerSpawnRoom>false</isValidPlayerSpawnRoom>
     <minSingleRectWidth>12</minSingleRectWidth>

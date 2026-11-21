@@ -5,7 +5,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -13,7 +12,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -136,7 +134,8 @@ namespace NAT
 				{
 					locked = false;
 					base.DoorOpen();
-				}
+                    Map.fogGrid.FloodUnfogAdjacent(Position, false);
+                }
 			}
 			else
 			{
@@ -175,6 +174,18 @@ namespace NAT
 				}
 			}
 		}
+
+        protected override void DoorOpen(int ticksToClose = 110)
+        {
+            base.DoorOpen(ticksToClose);
+            for (int j = 0; j < 4; j++)
+            {
+                if ((Position + GenAdj.CardinalDirections[j]).Walkable(Map))
+                {
+                    Map.fogGrid.FloodUnfogAdjacent(Position + GenAdj.CardinalDirections[j], false);
+                }
+            }
+        }
 
 		public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
 		{

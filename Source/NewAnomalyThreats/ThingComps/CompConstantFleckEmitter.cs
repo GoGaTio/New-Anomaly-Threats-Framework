@@ -20,6 +20,10 @@ namespace NAT
 
 		public int startEmitFromTick = 0;
 
+		public float randomOffsetMaxLength = 0;
+
+		public bool hideBeforeEmitting = false;
+
 		public SoundDef soundOnEmitStart;
 
 		public CompProperties_ConstantFleckEmitter()
@@ -96,16 +100,18 @@ namespace NAT
 			lifeTime++;
 		}
 
+		public override bool DontDrawParent() => Props.hideBeforeEmitting && Props.startEmitFromTick > lifeTime;
+
         public void ThrowFleck(Vector3 drawPos, float evaluate)
         {
             for(int i = 0; i < Props.countEmitPerTick; i++)
             {
-				FleckCreationData dataStatic = FleckMaker.GetDataStatic(drawPos, parent.MapHeld, Props.fleck);
+				FleckCreationData dataStatic = FleckMaker.GetDataStatic(Props.randomOffsetMaxLength > 0 ? drawPos + (Rand.UnitVector2.ToVector3() * Props.randomOffsetMaxLength) : drawPos, parent.MapHeld, Props.fleck);
 				dataStatic.scale = Props.sizeCurve.Evaluate(evaluate);
 				dataStatic.rotationRate = Rand.Range(-30, 30);
 				dataStatic.velocityAngle = Rand.Range(-180, 180);
 				dataStatic.velocitySpeed = Mathf.Clamp01(1 - dataStatic.scale);
-				parent.MapHeld.flecks.CreateFleck(dataStatic);
+                parent.MapHeld.flecks.CreateFleck(dataStatic);
 			}
         }
         public override void PostExposeData()

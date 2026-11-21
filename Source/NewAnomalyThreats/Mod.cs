@@ -378,7 +378,7 @@ namespace NAT
 			{
 				viewRect.width -= 20f;
 			}
-			Widgets.BeginScrollView(rect, ref modSpecificScrollPosition, viewRect);
+			Widgets.BeginScrollView(rect, ref incidentsScrollPosition, viewRect);
 			float curY = 0;
 			foreach (IAnomalyEvent item in events)
 			{

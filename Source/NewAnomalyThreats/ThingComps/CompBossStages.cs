@@ -151,7 +151,18 @@ namespace NAT
 		}
 	}
 
-	public class CompProperties_BossStages : CompProperties
+    public class BossStageAction_RenewWeapon : BossStageAction
+    {
+        public override void DoAction(CompBossStages comp)
+        {
+            if(comp.parent is Pawn pawn)
+			{
+				PawnWeaponGenerator.TryGenerateWeaponFor(pawn, default(PawnGenerationRequest));
+			}
+        }
+    }
+
+    public class CompProperties_BossStages : CompProperties
 	{
 		public class BossStage
 		{

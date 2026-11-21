@@ -43,16 +43,47 @@
     </comps>
   </ThingDef>
 
+  <ThingDef ParentName="AncientTerminalBase">
+    <defName>NAT_AncientSecurityTerminal</defName>
+    <label>ancient security terminal</label>
+    <description>An ancient terminal. Hack it to disable nearby security systems.</description>
+    <comps>
+      <li Class="NAT.CompProperties_AncientSecurityTerminalHackable">
+        <!-- Hackable -->
+        <defence>600</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+
+        <!-- Terminal -->
+        <letterTurretDisabledLabel>Turret disabled</letterTurretDisabledLabel>
+        <letterTurretDisabledText>{HACKER_nameDef} used the ancient security terminal to disable a turret.</letterTurretDisabledText>
+
+        <letterTurretHackedLabel>Turret reprogrammed</letterTurretHackedLabel>
+        <letterTurretHackedText>{HACKER_nameDef} used the ancient security terminal to reprogram a turret. The turret will now only target hostiles.</letterTurretHackedText>
+
+        <letterDoorOpenedLabel>Blast door opened</letterDoorOpenedLabel>
+        <letterDoorOpenedText>{HACKER_nameDef} used the ancient security terminal to open a blast door.</letterDoorOpenedText>
+
+        <messageNoValidTarget>{HACKER_nameDef} couldn't find any security systems using the ancient security terminal.</messageNoValidTarget>
+        <intellectualSkillPrerequisite>8</intellectualSkillPrerequisite>
+
+        <hackableDefs>
+          <li>NAT_Turret_AncientNailTurret</li>
+          <li>NAT_Turret_AncientIncineratorTurret</li>
+        </hackableDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
   <ThingDef ParentName="Wall">
-    <defName>NAT_AncientBrickWall</defName>
-    <label>ancient brick wall</label>
-    <description>An ancient reinforced brick wall.</description>
-    <uiIconPath>Things/Building/Linked/WallBricks_MenuIcon</uiIconPath>
+    <defName>NAT_AncientFacilityWall</defName>
+    <label>ancient facility wall</label>
+    <description>An ancient reinforced facility wall.</description>
+    <uiIconPath>Things/Building/Linked/NAT_FacilityWall_Icon</uiIconPath>
     <designationCategory IsNull="True"/>
     <graphicData>
-      <texPath>Things/Building/Linked/Wall/Wall_Atlas_Bricks</texPath>
+      <texPath>Things/Building/Linked/NAT_FacilityWall_Atlas</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(97,97,79)</color>
+      <color>(62,69,63)</color>
     </graphicData>
     <building>
       <paintable>false</paintable>
@@ -118,6 +149,63 @@
     <useStuffTerrainAffordance>false</useStuffTerrainAffordance>
     <comps Inherit="False">
       <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>NAT_AncientConverter</defName>
+    <label>ancient converter</label>
+    <description>A device that emits a specially tuned electromagnetic field which numbs the neural activity of captured entities. As long as it is powered, it improves the containment strength of any holding platform that it is pointed at. The electric field does not affect humans or normal animals.</description>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/NAT_AncientConverter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(2, 0.5, 2)</volume>
+      </shadowData>
+    </graphicData>
+    <thingClass>NAT.Building_Converter</thingClass>
+    <generateCommonality>1</generateCommonality>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>50</Mass>
+    </statBases>
+    <inspectorTabs>
+      <li>NAT.ITab_Converter</li>
+    </inspectorTabs>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <building>
+      <canLandGravshipOn>true</canLandGravshipOn>
+      <isInert>true</isInert>
+      <buildingTags>
+        <li>NAT_AncientMachine</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Refuelable">
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelConsumptionRate>240</fuelConsumptionRate>
+        <fuelCapacity>100.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <drawOutOfFuelOverlay>true</drawOutOfFuelOverlay>
+      </li>
+      <li Class="NAT.CompProperties_Converter">
+        <convertionRate>10</convertionRate>
+        <dropAlways>true</dropAlways>
+      </li>
     </comps>
   </ThingDef>
 

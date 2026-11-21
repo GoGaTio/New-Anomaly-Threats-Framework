@@ -53,7 +53,9 @@ namespace NAT
 
 		public static ThingDef NAT_HoraxMachine_Crashed;
 
-		public static ThingDef NAT_HoraxStabilizer;
+        public static ThingDef NAT_HoraxMachine_Decimator;
+
+        public static ThingDef NAT_HoraxStabilizer;
 
 		public static ThingDef NAT_HoraxMachineIncoming;
 
@@ -61,7 +63,9 @@ namespace NAT
 
 		public static ThingDef NAT_Converter;
 
-		public static ThingDef NAT_Turret_AncientIncineratorTurret;
+		public static ThingDef NAT_AncientSecurityTerminal;
+
+        public static ThingDef NAT_Turret_AncientIncineratorTurret;
 
 		public static PawnKindDef NAT_Researcher;
 

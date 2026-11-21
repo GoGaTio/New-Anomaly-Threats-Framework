@@ -1,4 +1,6 @@
 ﻿using RimWorld;
+using RimWorld.Planet;
+using RimWorld.QuestGen;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +16,7 @@ using Verse.Grammar;
 
 namespace NAT
 {
-	public class ThingDefParmsClass : IExposable
+    public class ThingDefParmsClass : IExposable
 	{
 		public ThingDef thingDef;
 

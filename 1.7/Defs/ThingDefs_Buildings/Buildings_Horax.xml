@@ -318,7 +318,7 @@
       <combatPower>200</combatPower>
       <turretGunDef>NAT_Gun_HoraxTurret_Spiker</turretGunDef>
       <turretBurstCooldownTime>3</turretBurstCooldownTime>
-      <turretTopDrawSize>1.5</turretTopDrawSize>
+      <turretTopDrawSize>2</turretTopDrawSize>
       <turretTopOffset>(0, 0.23)</turretTopOffset>
     </building>
   </ThingDef>

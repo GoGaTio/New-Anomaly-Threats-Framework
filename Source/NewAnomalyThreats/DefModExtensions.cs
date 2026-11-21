@@ -17,7 +17,7 @@ namespace NAT
 	{
 	}
 
-	public class IncidentExtension : DefModExtension
+    public class IncidentExtension : DefModExtension
 	{
 		public ThingDef thingDef;
 

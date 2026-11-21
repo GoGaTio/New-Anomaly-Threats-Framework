@@ -29,30 +29,19 @@ namespace NAT
 
 		public CompConverter Comp => cachedComp ?? (cachedComp = GetComp<CompConverter>());
 
-		[Unsaved(false)]
-		private CompPowerTrader cachedPowerComp;
+        protected CompPowerTrader powerComp;
 
-		public CompPowerTrader PowerTraderComp
-		{
-			get
-			{
-				if (cachedPowerComp == null)
-				{
-					cachedPowerComp = this.TryGetComp<CompPowerTrader>();
-				}
-				return cachedPowerComp;
-			}
-		}
+        protected CompRefuelable refuelableComp;
 
-		public ThingOwner<Thing> innerContainer;
+        protected CompBreakdownable breakdownableComp;
+
+        public ThingOwner<Thing> innerContainer;
 
 		public int ticksWorkingLeft = -1;
 
 		public int ticksTillCheck;
 
 		public int range = 999;
-
-		public bool dropAlways = false;
 
 		public ThingDef workingDef;
 
@@ -72,7 +61,15 @@ namespace NAT
 				{
 					return false;
 				}
-				if (!PowerTraderComp.PowerOn)
+				if (powerComp?.PowerOn == false)
+				{
+					return false;
+				}
+				if(refuelableComp?.HasFuel == false)
+				{
+					return false;
+				}
+				if(breakdownableComp?.BrokenDown == true)
 				{
 					return false;
 				}
@@ -169,7 +166,10 @@ namespace NAT
 
 		public override void SpawnSetup(Map map, bool respawningAfterLoad)
 		{
-			base.SpawnSetup(map, respawningAfterLoad);
+            powerComp = this.GetComp<CompPowerTrader>();
+            refuelableComp = this.GetComp<CompRefuelable>();
+            breakdownableComp = this.GetComp<CompBreakdownable>();
+            base.SpawnSetup(map, respawningAfterLoad);
 		}
 
 		public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
@@ -186,8 +186,8 @@ namespace NAT
 				ticksTillCheck--;
 				return;
 			}
-			if (!Spawned || !PowerTraderComp.PowerOn)
-			{
+            if (!Spawned || powerComp?.PowerOn == false || refuelableComp?.HasFuel == false || breakdownableComp?.BrokenDown == true)
+            {
 				ticksTillCheck = 60;
 				return;
 			}
@@ -213,7 +213,8 @@ namespace NAT
 			}
 			else
 			{
-				ticksWorkingLeft--;
+                refuelableComp.Notify_UsedThisTick();
+                ticksWorkingLeft -= Comp.Props.convertionRate;
 				if(ticksWorkingLeft <= 0)
 				{
 					Thing thing = innerContainer.FirstOrDefault(x => x.def == workingDef);
@@ -225,7 +226,7 @@ namespace NAT
 							Comp.productsContainer.TryAddRangeOrTransfer(comp.GetProducts());
 							foreach (Thing t in Comp.productsContainer.ToList())
 							{
-								if (dropAlways || t.stackCount >= t.def.stackLimit)
+								if (Comp.Props.dropAlways || t.stackCount >= t.def.stackLimit)
 								{
 									Comp.productsContainer.TryDrop(t, Position, Map, ThingPlaceMode.Near, t.stackCount, out var resultingThing);
 									if (resultingThing.TryGetComp(out CompForbiddable c))
@@ -309,7 +310,7 @@ namespace NAT
 				{
 					text += "\n";
 				}
-				text += "TimeLeft".Translate().CapitalizeFirst() + ": " + ticksWorkingLeft.ToStringTicksToPeriod().Colorize(ColoredText.DateTimeColor);
+				text += "TimeLeft".Translate().CapitalizeFirst() + ": " + (ticksWorkingLeft / Comp.Props.convertionRate).ToStringTicksToPeriod().Colorize(ColoredText.DateTimeColor);
 			}
 			return text;
 		}

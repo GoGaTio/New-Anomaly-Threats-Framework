@@ -206,7 +206,8 @@ namespace NAT
 			{
 				map.terrainGrid.SetTerrain(c, VanillaDefOf.SterileTile);
 			}
-		}
+            RoomGenUtility.FillAroundEdges(NATDefOf.NAT_AncientSecurityTerminal, 3, IntRange.One, room, map);
+        }
 
 		private List<IntVec3> GenerateRoomLoot(Map map, LayoutRoom room, Faction faction)
 		{
@@ -267,13 +268,68 @@ namespace NAT
 		}
 	}
 
-	public class RoomContents_FacilityCorridor : RoomContents_Corridor
+    public class RoomContents_AncientMachineRoom : RoomContentsWorker
+    {
+        public override void FillRoom(Map map, LayoutRoom room, Faction faction, float? threatPoints = null)
+        {
+            List<IntVec3> cells = GenerateRoomLoot(map, room, faction);
+            base.FillRoom(map, room, faction, threatPoints);
+            foreach (IntVec3 c in cells)
+            {
+                map.terrainGrid.SetTerrain(c, TerrainDefOf.AncientTile);
+            }
+            RoomGenUtility.FillAroundEdges(NATDefOf.NAT_AncientSecurityTerminal, 1, IntRange.One, room, map);
+        }
+
+        private List<IntVec3> GenerateRoomLoot(Map map, LayoutRoom room, Faction faction)
+        {
+            CellRect rect = room.rects[0].ContractedBy(3);
+            List<IntVec3> list = new List<IntVec3>();
+            ThingDef def = GetDef();
+            if (rect.TryFindRandomInnerRectTouchingEdge(def.Size, out var thingRect, r => !r.Cells.Any(c => c.GetEdifice(map) != null)))
+            {
+                IntVec3 center = thingRect.CenterCell;
+                if (thingRect.Width % 2 == 0)
+                {
+                    center.x--;
+                }
+                if (thingRect.Height % 2 == 0)
+                {
+                    center.z--;
+                }
+                Thing thing = ThingMaker.MakeThing(def);
+                thing.SetFaction(faction);
+                GenSpawn.Spawn(thing, center, map);
+                list.AddRange(thingRect.ExpandedBy(1));
+            }
+            if (rect.TryFindRandomInnerRectTouchingEdge(NATDefOf.NAT_Turret_AncientIncineratorTurret.Size, out var turretRect, r => !r.Cells.Any(c => list.Contains(c) || c.GetEdifice(map) != null)))
+            {
+                IntVec3 center = turretRect.CenterCell;
+                Thing thing = ThingMaker.MakeThing(NATDefOf.NAT_Turret_AncientIncineratorTurret);
+                thing.SetFaction(faction);
+                GenSpawn.Spawn(thing, center, map);
+                list.AddRange(turretRect.ExpandedBy(1));
+            }
+            return list;
+        }
+
+        private ThingDef GetDef()
+        {
+            return DefDatabase<ThingDef>.AllDefs.Where(x => x.building != null && x.building.buildingTags.Contains("NAT_AncientMachine")).RandomElementByWeight(x => x.generateCommonality);
+        }
+    }
+
+    public class RoomContents_FacilityCorridor : RoomContents_Corridor
 	{
 		private static readonly FloatRange ShelvesPer10EdgeCells = new FloatRange(0.35f, 0.5f);
 
 		private static readonly IntRange ShelfGroupSizeRange = new IntRange(1, 2);
 
-		protected override ThingDef DoorThing => NATDefOf.NAT_ContainmentDoor;
+        private static readonly IntRange ChemfuelCountInStackRange = new IntRange(10, 30);
+
+        private static readonly IntRange ChemfuelStacksCountRange = new IntRange(-3, 3);
+
+        protected override ThingDef DoorThing => NATDefOf.NAT_ContainmentDoor;
 
 		protected override IntRange ExteriorDoorCount => new IntRange(2, 3);
 
@@ -287,7 +343,17 @@ namespace NAT
 		{
 			float num = (float)room.rects.Sum((CellRect r) => r.ContractedBy(1).EdgeCellsCount) / 10f;
 			int count = Mathf.Max(Mathf.RoundToInt(ShelvesPer10EdgeCells.RandomInRange * num), 1);
-			RoomGenUtility.FillAroundEdges(ThingDefOf.Shelf, count, ShelfGroupSizeRange, room, map, null, null, 1, 0, ThingDefOf.Steel);
+			List<Thing> spawned = new List<Thing>();
+			RoomGenUtility.FillAroundEdges(ThingDefOf.Shelf, count, ShelfGroupSizeRange, room, map, null, spawned, 1, 0, ThingDefOf.Steel);
+			foreach (Thing thing in spawned)
+			{
+				int num2 = ChemfuelStacksCountRange.RandomInRange;
+				if (num2 < 1) continue;
+				for(int i = 0; i < num2; i++)
+				{
+					GenSpawn.Spawn(ThingDefOf.Chemfuel, thing.OccupiedRect().RandomCell, map).stackCount = ChemfuelCountInStackRange.RandomInRange;
+                }
+			}
 		}
 	}
 }

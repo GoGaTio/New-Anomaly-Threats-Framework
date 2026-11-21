@@ -16,7 +16,7 @@
     
     <exteriorDoorDef>NAT_ContainmentDoor</exteriorDoorDef>
     <wallLampDef>NAT_AncientEmergencyLight</wallLampDef>
-    <wallDef>NAT_AncientBrickWall</wallDef>
+    <wallDef>NAT_AncientFacilityWall</wallDef>
     <doorStuffDef>Steel</doorStuffDef>
     
     <roomDefs>
@@ -30,6 +30,11 @@
         <countRange>2~5</countRange>
         <weight>0.7</weight>
       </NAT_AncientContainmentRoom>
+
+      <NAT_AncientMachineRoom>
+        <countRange>0~1</countRange>
+        <weight>0.7</weight>
+      </NAT_AncientMachineRoom>
       
       <!-- Decorative -->
       <NAT_AncientRuinsIndustrialStorage>1</NAT_AncientRuinsIndustrialStorage>
