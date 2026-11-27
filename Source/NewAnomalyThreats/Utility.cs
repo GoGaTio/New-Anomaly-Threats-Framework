@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using Verse;
+using static Unity.IO.LowLevel.Unsafe.AsyncReadManagerMetrics;
+using static UnityEngine.GraphicsBuffer;
 
 namespace NAT
 {
@@ -129,14 +131,124 @@ namespace NAT
 			}
 		}
 
-		[DebugOutput("NAT", true)]
-		public static void NewAnomalyThreatsComponent()
+		public static void LaunchProjectileInACircle(IntVec3 origin, Map map, ThingDef projectileDef, float maxRange, Thing caster, List<Thing> ignoredThings = null, float lineInterval = 0.3f, ProjectileHitFlags projectileHitFlags = ProjectileHitFlags.All, float pawnHitChance = 0.8f, float buildingHitChance = 0.8f, float groundHitChance = 0.05f)
+		{
+			IntVec3 targetCell = origin;
+			Vector3 targetPos = Vector3.zero;
+			Vector3 baseVector = Vector3.right.RotatedBy(Rand.Range(0, 360));
+			bool metSolidWall = false;
+            IntVec3 firstSolidWallCell = IntVec3.Invalid;
+			LocalTargetInfo target = LocalTargetInfo.Invalid;
+			float num = 0;
+            while (num <= maxRange)
+			{
+				targetPos += baseVector;
+				num = (float)Math.Sqrt(targetPos.x * targetPos.x + targetPos.z * targetPos.z);
+                IntVec3 cell = origin + targetPos.ToIntVec3();
+				if(cell == targetCell)
+				{
+					continue;
+				}
+				if (!cell.InBounds(map))
+				{
+					break;
+				}
+				targetCell = cell;
+                if (!metSolidWall && cell.FilledNotDoor(map))
+				{
+					metSolidWall = true;
+					firstSolidWallCell = cell;
+                }
+				else
+				{
+					Thing t = GetHitThing(cell);
+					if(t != null)
+					{
+						target = t;
+						break;
+					}
+                }
+				if (!metSolidWall && num > 2 && Rand.Chance(groundHitChance))
+				{
+                    break;
+                }
+            }
+			if (metSolidWall)
+			{
+				target = firstSolidWallCell.GetEdifice(map);
+            }
+			else
+			{
+				target = targetCell;
+            }
+            ((Projectile)GenSpawn.Spawn(projectileDef, origin, map)).Launch(caster, origin.ToVector3Shifted(), target, target, projectileHitFlags, true);
+			//map.debugDrawer.FlashLine(origin, targetCell, 120);
+			Thing GetHitThing(IntVec3 c)
+			{
+                List<Thing> thingList = c.GetThingList(map);
+                for (int i = 0; i < thingList.Count; i++)
+                {
+                    Thing thing = thingList[i];
+                    if (thing == caster)
+                    {
+                        continue;
+                    }
+                    if (thing is Pawn pawn)
+                    {
+                        float num = pawnHitChance * Mathf.Clamp(pawn.BodySize, 0.5f, 2f);
+                        if (pawn.GetPosture() != PawnPosture.Standing)
+                        {
+                            num *= 0.1f;
+                        }
+                        if (caster != null && pawn.Faction != null && caster.Faction != null && !pawn.Faction.HostileTo(caster.Faction))
+                        {
+                            continue;
+                        }
+                        if (Rand.Chance(num) && (!metSolidWall || ShootLeanUtility.CellCanSeeCell(origin, pawn.Position, map)))
+                        {
+                            metSolidWall = false;
+							return pawn;
+                        }
+                    }
+					else if (metSolidWall)
+					{
+						continue;
+					}
+                    else if (CoverUtility.ThingCovered(thing, map))
+                    {
+                        continue;
+                    }
+                    else if (thing.def.fillPercent > 0 && Rand.Chance(thing.def.fillPercent * buildingHitChance))
+                    {
+                        return thing;
+                    }
+                }
+				return null;
+            }
+        }
+
+        public static bool FilledNotDoor(this IntVec3 c, Map map)
+        {
+            Building edifice = c.GetEdifice(map);
+            if (edifice != null && edifice.def.Fillage == FillCategory.Full )
+            {
+				if(edifice is Building_Door door && !door.Open)
+				{
+					return false;
+				}
+                return true;
+            }
+            return false;
+        }
+
+        [DebugOutput("NAT", true)]
+		private static void NewAnomalyThreatsComponent()
 		{
 			Log.Message(Scribe.saver.DebugOutputFor(Current.Game.GetComponent<GameComponent_NewAnomalyThreats>()));
 		}
 
 		[DebugAction("NAT", null, false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
-		public static List<DebugActionNode> CallAnomalyBoss()
+        private static List<DebugActionNode> CallAnomalyBoss()
 		{
 			List<DebugActionNode> list = new List<DebugActionNode>();
 			Map map = Find.CurrentMap;

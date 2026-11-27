@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <AnimationDef>
+    <defName>NAT_ManglerDrone</defName>
+    <durationTicks>120</durationTicks>
+    <startOnRandomTick>true</startOnRandomTick>
+    <playWhenDowned>false</playWhenDowned>
+    <keyframeParts>
+      <li>
+        <key>Root</key>
+        <value>
+          <workerType>AnimationWorker_Keyframes</workerType>
+          <keyframes>
+            <li>
+              <tick>0</tick>
+              <offset>(0,0,0)</offset>
+            </li>
+            <li>
+              <tick>60</tick>
+              <offset>(0,0,0.1)</offset>
+            </li>
+            <li>
+              <tick>120</tick>
+              <offset>(0,0,0)</offset>
+            </li>
+          </keyframes>
+        </value>
+      </li>
+    </keyframeParts>
+  </AnimationDef>
+
+  <PawnRenderTreeDef>
+    <defName>NAT_ManglerDrone</defName>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <debugLabel>Body</debugLabel>
+          <tagDef>Body</tagDef>
+          <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+          <overrideMeshSize>(1, 1)</overrideMeshSize>
+          <drawData>
+            <dataEast>
+              <rotationOffset>15</rotationOffset>
+            </dataEast>
+            <dataWest>
+              <rotationOffset>-15</rotationOffset>
+            </dataWest>
+          </drawData>
+          <children>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+              <texPath>Things/Pawn/NAT_ManglerDrone/NAT_ManglerDrone_Outline</texPath>
+              <drawSize>2</drawSize>
+            </li>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegment">
+              <debugLabel>Shell_RightTop</debugLabel>
+              <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_RightTop</texPath>
+              <baseLayer>-2</baseLayer>
+              <offset>0.25,0.15</offset>
+              <children>
+                <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+                  <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_RightTop_Outline</texPath>
+                </li>
+              </children>
+            </li>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegment">
+              <debugLabel>Shell_LeftTop</debugLabel>
+              <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_LeftTop</texPath>
+              <baseLayer>-2</baseLayer>
+              <offset>-0.25,0.15</offset>
+              <children>
+                <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+                  <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_LeftTop_Outline</texPath>
+                </li>
+              </children>
+            </li>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegment">
+              <debugLabel>Shell_RightBottom</debugLabel>
+              <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_RightBottom</texPath>
+              <baseLayer>4</baseLayer>
+              <offset>0.25,-0.15</offset>
+              <children>
+                <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+                  <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_RightBottom_Outline</texPath>
+                </li>
+              </children>
+            </li>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegment">
+              <debugLabel>Shell_LeftBottom</debugLabel>
+              <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_LeftBottom</texPath>
+              <baseLayer>4</baseLayer>
+              <offset>-0.25,-0.15</offset>
+              <children>
+                <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+                  <texPath>Things/Pawn/NAT_ManglerDrone/Segments/NAT_ManglerDroneSegment_LeftBottom_Outline</texPath>
+                </li>
+              </children>
+            </li>
+            <li>
+              <debugLabel>Wounds</debugLabel>
+              <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+              <workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <useGraphic>false</useGraphic>
+              <baseLayer>6</baseLayer>
+            </li>
+            <li>
+              <debugLabel>Firefoam</debugLabel>
+              <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+              <workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <useGraphic>false</useGraphic>
+              <baseLayer>8</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li>
+          <debugLabel>Head</debugLabel>
+          <tagDef>Head</tagDef>
+          <texPath>Things/Pawn/NAT_ManglerDrone/NAT_ManglerDroneHead</texPath>
+          <drawSize>2</drawSize>
+          <baseLayer>10</baseLayer>
+          <overrideMeshSize>(1, 1)</overrideMeshSize>
+          <drawData>
+            <dataEast>
+              <offset>(0.2, 0, 0)</offset>
+            </dataEast>
+            <dataWest>
+              <offset>(-0.2, 0, 0)</offset>
+            </dataWest>
+          </drawData>
+          <children>
+            <li Class="NAT.PawnRenderNodeProperties_ManglerSegmentOutline">
+              <texPath>Things/Pawn/NAT_ManglerDrone/NAT_ManglerDroneHead_Outline</texPath>
+            </li>
+            <li>
+              <debugLabel>Firefoam</debugLabel>
+              <workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <useGraphic>false</useGraphic>
+              <baseLayer>14</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li Class="PawnRenderNodeProperties_Carried">
+          <debugLabel>Weapon/carried thing</debugLabel>
+          <workerClass>PawnRenderNodeWorker_Carried</workerClass>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <ThingDef ParentName="BaseDrone">
+    <defName>NAT_Drone_Mangler</defName>
+    <label>mangler drone</label>
+    <description>An automated security drone. It continuously patrols an area, looking for intruders. Once an intruder is found, it will relentlessly attack with a short-range scattergun. Its long-lasting battery can keep it going for centuries.</description>
+    <statBases>
+      <MoveSpeed>4.9</MoveSpeed>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.50</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <thinkTreeConstant>NAT_ManglerDroneConstant</thinkTreeConstant>
+      <thinkTreeMain>Drone</thinkTreeMain>
+      <baseHealthScale>1.5</baseHealthScale>
+      <baseBodySize>1.1</baseBodySize>
+      <body>NAT_ManglerDrone</body>
+      <renderTree>NAT_ManglerDrone</renderTree>
+      <intelligence>ToolUser</intelligence>
+      <hasCorpse>true</hasCorpse>
+      <waterCellCost>1</waterCellCost>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Sentry_Wounded</soundWounded>
+          <soundDeath>Pawn_Sentry_Death</soundDeath>
+          <soundCall>Pawn_Sentry_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <butcherProducts>
+      <Steel>15</Steel>
+    </butcherProducts>
+    <comps Inherit="False">
+      <!--<li>
+        <compClass>CompSentryDrone</compClass>
+      </li>-->
+      <li Class="NAT.CompProperties_FloatingAnimation">
+        <burstOffsetRange>(1,1.5)</burstOffsetRange>
+        <fleck>AirPuff</fleck>
+        <activeAnimation>NAT_ManglerDrone</activeAnimation>
+        <sizeRange>(1,1.2)</sizeRange>
+        <speedRange>(0.75,1)</speedRange>
+      </li>
+      <li Class="CompProperties_Explosive">
+        <wickTicks>0</wickTicks>
+        <explosiveRadius>3.9</explosiveRadius>
+        <explodeOnKilled>true</explodeOnKilled>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <chanceNeverExplodeFromDamage>1</chanceNeverExplodeFromDamage>
+      </li>
+    </comps>
+    <tools Inherit="False">
+      <li>
+        <label>left blade</label>
+        <labelNoLocation>blade</labelNoLocation>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftBlade</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>right blade</label>
+        <labelNoLocation>blade</labelNoLocation>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightBlade</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <PawnKindDef ParentName="BaseDroneKind">
+    <defName>NAT_Drone_Mangler</defName>
+    <label>mangler drone</label>
+    <labelPlural>mangler drones</labelPlural>
+    <race>NAT_Drone_Mangler</race>
+    <combatPower>200</combatPower>
+    <canOpenAnyDoor>true</canOpenAnyDoor>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/NAT_ManglerDrone/NAT_ManglerDrone</texPath>
+          <drawSize>2</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <canOpenDoors>true</canOpenDoors>
+    <abilities>
+      <li>NAT_ManglerBlast</li>
+    </abilities>
+  </PawnKindDef>
+
+  <JobDef>
+    <defName>NAT_CastAbilityManglerBlast</defName>
+    <driverClass>NAT.JobDriver_ManglerBlast</driverClass>
+    <reportString>shielding TargetA.</reportString>
+    <abilityCasting>true</abilityCasting>
+    <neverShowWeapon>true</neverShowWeapon>
+    <playerInterruptible>false</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <checkOverrideOnDamage>Never</checkOverrideOnDamage>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <AbilityDef>
+    <defName>NAT_ManglerBlast</defName>
+    <label>fire burst</label>
+    <description>Emit a burst of burning fuel in all directions to form puddles of ignited liquid on the ground.</description>
+    <abilityClass>NAT.Ability_ManglerBlast</abilityClass>
+    <jobDef>NAT_CastAbilityManglerBlast</jobDef>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <targetRequired>false</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <showPsycastEffects>False</showPsycastEffects>
+    <waitForJobEnd>true</waitForJobEnd>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <!--<warmupEffecter>Fire_Burst_Warmup</warmupEffecter>-->
+      <warmupTime>1.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <range>5.9</range>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+
+      <defaultProjectile>NAT_Bullet_Nail</defaultProjectile>
+      <sprayThicknessCells>120</sprayThicknessCells>
+      <burstShotCount>5</burstShotCount>
+      <ticksBetweenBurstShots>2</ticksBetweenBurstShots>
+      <commonality>1.15</commonality>
+      <commonalityVsEdificeFactor>0.75</commonalityVsEdificeFactor>
+      <sprayArching>0</sprayArching>
+      <soundCast>Interact_AssaultRifle</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      
+    </verbProperties>
+  </AbilityDef>
+  
+</Defs>

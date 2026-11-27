@@ -118,7 +118,7 @@
       </NAT_CornerNailTurret>
     </parts>
     <floorTypes>
-      <li>AncienConcrete</li>
+      <li>AncientConcrete</li>
     </floorTypes>
   </LayoutRoomDef>
 

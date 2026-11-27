@@ -31,4 +31,11 @@
     <reportString>hauling TargetB to TargetA</reportString>
   </JobDef>
 
+  <JobDef>
+    <defName>NAT_TalkTo</defName>
+    <driverClass>NAT.JobDriver_TalkTo</driverClass>
+    <reportString>talking to TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

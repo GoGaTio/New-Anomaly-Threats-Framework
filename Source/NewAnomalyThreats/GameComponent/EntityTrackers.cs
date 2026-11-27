@@ -115,7 +115,8 @@ namespace NAT
 			GenSpawn.Spawn(pawn, comp.preDeathPos, comp.preDeathMap);
 			comp.preDeathLord = boss.GetLord();
 			comp.TryGoNextStage();
-			/*try
+            Find.BattleLog.Add(new BattleLogEntry_Event(boss, NATDefOf.NAT_Event_BossStageChanged, boss));
+            /*try
 			{
 				if (rust.Faction != null && !rust.Faction.IsPlayer)
 				{
@@ -147,7 +148,7 @@ namespace NAT
 			{
 				Log.Error("New Anomaly Threats - Error in RustedCore.Resurrect(Lord maker part): " + ex);
 			}*/
-			return true;
+            return true;
 		}
 	}
 }

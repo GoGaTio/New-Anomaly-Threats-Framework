@@ -67,7 +67,9 @@ namespace NAT
 
         public static ThingDef NAT_Turret_AncientIncineratorTurret;
 
-		public static PawnKindDef NAT_Researcher;
+		public static ThingDef NAT_Bullet_Nail;
+
+        public static PawnKindDef NAT_Researcher;
 
 		public static JobDef NAT_Seal;
 
@@ -78,6 +80,8 @@ namespace NAT
 		public static JobDef NAT_MoveEntity;
 
 		public static JobDef NAT_Delivery;
+
+		public static JobDef NAT_TalkTo;
 
 		public static HediffDef NAT_InducedPain;
 
@@ -100,5 +104,8 @@ namespace NAT
 		public static HediffDef NAT_Nail;
 
 		public static StatCategoryDef NAT_ConvertionProducts;
-	}
+
+		public static RulePackDef NAT_Event_BossStageChanged;
+
+    }
 }

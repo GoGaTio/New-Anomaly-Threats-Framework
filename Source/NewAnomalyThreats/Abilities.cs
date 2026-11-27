@@ -55,8 +55,7 @@ using HarmonyLib;
 
 namespace NAT
 {
-
-	public class CompProperties_AbilityBile : CompProperties_AbilityEffect
+    public class CompProperties_AbilityBile : CompProperties_AbilityEffect
 	{
 		public CompProperties_AbilityBile()
 		{
