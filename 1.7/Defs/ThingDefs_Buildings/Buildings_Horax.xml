@@ -3,8 +3,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>NAT_HoraxStabilizer</defName>
-    <label>horax machine stabilizer</label>
-    <description>A node that coordinates signals across a planet-wide mechanoid communication network. The command signals originate at the mechhive - the center of mechanoid intelligence.</description>
+    <label>stabilizer</label>
+    <description>A levitating dark metal pylon. This void mechanism maintains the stability of nearby mechanisms and protects them from external forces.</description>
     <thingClass>NAT.Building_HoraxStabilizer</thingClass>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
@@ -101,8 +101,8 @@
 
   <ThingDef ParentName="NAT_HoraxMachineBase">
     <defName>NAT_HoraxMachine_Deadlife</defName>
-    <label>deadlife machine</label>
-    <description>A node that coordinates signals across a planet-wide mechanoid communication network. The command signals originate at the mechhive - the center of mechanoid intelligence.</description>
+    <label>deadlife spewer</label>
+    <description>A structure composed of interconnected sprayer columns, mounted on a levitating dark metal platform. This void mechanism covers the surrounding area in a cloud of deadlife dust.</description>
     <graphicData>
       <texPath>Things/Building/NAT_HoraxMachine_Deadlife</texPath>
     </graphicData>
@@ -116,8 +116,8 @@
 
   <ThingDef ParentName="NAT_HoraxMachineBase">
     <defName>NAT_HoraxMachine_Darkness</defName>
-    <label>darkness machine</label>
-    <description>A node that coordinates signals across a planet-wide mechanoid communication network. The command signals originate at the mechhive - the center of mechanoid intelligence.</description>
+    <label>noctoveler</label>
+    <description>A noctolith, sealed within a spiked pyramid, mounted on a levitating dark metal platform. This void mechanism shrouds the surrounding area in an unnatural darkness.</description>
     <graphicData>
       <texPath>Things/Building/NAT_HoraxMachine_Darkness</texPath>
     </graphicData>
@@ -128,8 +128,8 @@
 
   <ThingDef ParentName="NAT_HoraxMachineBase">
     <defName>NAT_HoraxMachine_Decimator</defName>
-    <label>decimator machine</label>
-    <description>A node that coordinates signals across a planet-wide mechanoid communication network. The command signals originate at the mechhive - the center of mechanoid intelligence.</description>
+    <label>grand observer</label>
+    <description>A Great Eye of the Fieldmarshal, mounted on a levitating dark metal platform. This void mechanism observes everything in its vicinity and obliterates any enemy nearby with a beam of energy capable of passing through any obstacle.</description>
     <uiIconPath>Things/Building/NAT_HoraxMachine_Decimator_Icon</uiIconPath>
     <graphicData>
       <texPath>Things/Building/NAT_HoraxMachine_Decimator</texPath>
@@ -210,8 +210,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>NAT_HoraxMachine_Crashed</defName>
-    <label>crashed horax machine</label>
-    <description>A node that coordinates signals across a planet-wide mechanoid communication network. The command signals originate at the mechhive - the center of mechanoid intelligence.</description>
+    <label>crashed horax mechanism</label>
+    <description>Skeleton of a fallen dark metal platform. It contains valuable remnants of a void mechanism.</description>
     <graphicData>
       <graphicClass>Graphic_Single</graphicClass>
       <texPath>Things/Building/NAT_HoraxMachine_Crashed</texPath>
@@ -308,7 +308,7 @@
         <offset>(0,0,0)</offset>
       </shadowData>
     </graphicData>
-    <uiIconPath>Things/Building/NAT_RustedMiniTurret_Icon</uiIconPath>
+    <!--<uiIconPath>Things/Building/NAT_RustedMiniTurret_Icon</uiIconPath>-->
     <uiIconScale>0.90</uiIconScale>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>

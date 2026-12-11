@@ -6,7 +6,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -14,7 +13,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -64,10 +62,21 @@ namespace NAT
 
 		public FloatRange progressAmount;
 
-		public CompProperties_AutoResearcher()
+		public KnowledgeCategoryDef knowledgeCategory;
+
+        public CompProperties_AutoResearcher()
 		{
 			compClass = typeof(CompAutoResearcher);
 		}
+
+        public override void ResolveReferences(ThingDef parentDef)
+        {
+            base.ResolveReferences(parentDef);
+			if(knowledgeCategory == null)
+			{
+                knowledgeCategory = KnowledgeCategoryDefOf.Advanced;
+            }
+        }
 	}
 
 	public class CompAutoResearcher : ThingComp
@@ -113,13 +122,12 @@ namespace NAT
 					float progress = Props.progressAmount.RandomInRange;
 					if (Props.anomalyResearch)
 					{
-						KnowledgeCategoryDef knowledgeCategory = KnowledgeCategoryDefOf.Advanced;
-						if (Find.ResearchManager.GetProject(knowledgeCategory) == null && Find.ResearchManager.GetProject(knowledgeCategory.overflowCategory) == null)
+						if (Find.ResearchManager.GetProject(Props.knowledgeCategory) == null && Find.ResearchManager.GetProject(Props.knowledgeCategory.overflowCategory) == null)
 						{
 							return;
 						}
-						MoteMaker.ThrowText(parent.DrawPos, parent.Map, $"{knowledgeCategory.LabelCap} +{progress:0.00}", 3f);
-						Find.ResearchManager.ApplyKnowledge(knowledgeCategory, progress);
+						MoteMaker.ThrowText(parent.DrawPos, parent.Map, $"{Props.knowledgeCategory.LabelCap} +{progress:0.00}", 3f);
+						Find.ResearchManager.ApplyKnowledge(Props.knowledgeCategory, progress);
 					}
 					else
 					{
@@ -137,8 +145,7 @@ namespace NAT
 		{
 			if (PowerTraderComp.PowerOn)
 			{
-				KnowledgeCategoryDef knowledgeCategory = KnowledgeCategoryDefOf.Advanced;
-				if (Find.ResearchManager.GetProject(knowledgeCategory) != null || Find.ResearchManager.GetProject(knowledgeCategory.overflowCategory) != null)
+				if (Find.ResearchManager.GetProject(Props.knowledgeCategory) != null || Find.ResearchManager.GetProject(Props.knowledgeCategory.overflowCategory) != null)
 				{
 					return ticksLeftTillResearch.ToStringTicksToPeriod();
 				}

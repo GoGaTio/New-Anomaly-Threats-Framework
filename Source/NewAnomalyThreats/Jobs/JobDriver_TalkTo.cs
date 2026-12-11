@@ -29,17 +29,21 @@ namespace NAT
                 {
                     target = targ;
                 }
-                else if(TargetPawnA.lord is ITalkToTarget targ2)
+                else if(TargetPawnA.lord.LordJob is ITalkToTarget targ2)
                 {
                     target = targ2;
+                }
+                else if (TargetPawnA.lord.CurLordToil is ITalkToTarget targ3)
+                {
+                    target = targ3;
                 }
                 else
                 {
                     foreach(ThingComp comp in TargetPawnA.AllComps)
                     {
-                        if (comp is ITalkToTarget targ3)
+                        if (comp is ITalkToTarget targ4)
                         {
-                            target = targ3;
+                            target = targ4;
                             break;
                         }
                     }

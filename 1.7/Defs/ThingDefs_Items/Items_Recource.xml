@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef Name="NAT_AnomalousResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <tradeability>None</tradeability>
+    <category>Item</category>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Item</altitudeLayer>
+    <selectable>true</selectable>
+    <alwaysHaulable>true</alwaysHaulable>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <useHitPoints>false</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <genericMarketSellable>false</genericMarketSellable>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Pickup</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <intricate>true</intricate>
+    <statBases>
+      <Mass>1</Mass>
+      <Beauty>-4</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <hiddenWhileUndiscovered>true</hiddenWhileUndiscovered>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="NAT_AnomalousResourceBase">
+    <defName>NAT_PainClot</defName>
+    <label>pain clot</label>
+    <description>A piece of clotted pain.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Item/NAT_PainClot</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <Mass>0.05</Mass>
+      <MarketValue>5</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="NAT_AnomalousResourceBase">
+    <defName>NAT_DarkMetal</defName>
+    <label>dark metal</label>
+    <description>A dark tough metal. Many void archostructures are composed of it.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/NAT_DarkMetal</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>2</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="NAT_AnomalousResourceBase">
+    <defName>NAT_VoidOil</defName>
+    <label>void oil</label>
+    <description>A black substance which usually covers dark metal structures. In the free state, it rapidly turns into a jelly-like mass.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Item/NAT_VoidOil</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <Mass>0.1</Mass>
+      <MarketValue>1</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>NAT_HoraxChunk</defName>
+    <label>dark metal chunk</label>
+    <description>A chunk of dark archotech structure.</description>
+    <graphicData>
+      <texPath>Things/Item/NAT_HoraxChunk</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <thingClass>ThingWithComps</thingClass>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <Flammability>0</Flammability>
+      <Mass>10</Mass>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <soundDrop>ChunkSlag_Drop</soundDrop>
+    <thingCategories>
+      <li>Chunks</li>
+    </thingCategories>
+    <category>Item</category>
+    <altitudeLayer>Item</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.50</fillPercent>
+    <selectable>true</selectable>
+    <pathCost>42</pathCost>
+    <pathCostIgnoreRepeat>true</pathCostIgnoreRepeat>
+    <drawerType>MapMeshOnly</drawerType>
+    <randomizeRotationOnSpawn>true</randomizeRotationOnSpawn>
+    <designateHaulable>true</designateHaulable>
+    <saveCompressible>true</saveCompressible>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <smeltable>false</smeltable>
+    <comps>
+      <li Class="NAT.CompProperties_ConverterSubject">
+        <allowByDefault>true</allowByDefault>
+        <ticksToConvert>30000</ticksToConvert>
+        <products>
+          <li>
+            <def>Shard</def>
+            <chance>0.15</chance>
+            <countRange>1</countRange>
+          </li>
+          <li>
+            <def>NAT_PainClot</def>
+            <chance>0.5</chance>
+            <countRange>4~6</countRange>
+          </li>
+          <li>
+            <def>NAT_VoidOil</def>
+            <countRange>5~8</countRange>
+          </li>
+          <li>
+            <def>NAT_DarkMetal</def>
+            <countRange>10~15</countRange>
+          </li>
+        </products>
+      </li>
+    </comps>
+  </ThingDef>
+  
+</Defs>

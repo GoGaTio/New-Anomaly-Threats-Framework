@@ -320,7 +320,7 @@
             
           </subGenerators>
         </generator>
-        <effecterDef>MechbandDishUsed</effecterDef>
+        <effecterDef></effecterDef>
         <activeTicks>1</activeTicks>
         <ticksToActivate>180</ticksToActivate>
         <activateTexPath>UI/Commands/NAT_CallAnomalyBoss</activateTexPath>
@@ -378,7 +378,7 @@
                   </subGenerators>
                 </li>
                 
-                <li Class="NAT.AltarEffectGenerator_List">
+                <li MayRequire="Ludeon.RimWorld.Royalty" Class="NAT.AltarEffectGenerator_List">
                   <subGenerators>
                     <li Class="NAT.AltarEffectGenerator_Stat">
                       <offsetRange>0.2</offsetRange>
@@ -453,7 +453,7 @@
             </li>
           </subGenerators>
         </generator>
-        <effecterDef>MechbandDishUsed</effecterDef>
+        <effecterDef></effecterDef>
         <activeTicks>1</activeTicks>
         <ticksToActivate>180</ticksToActivate>
         <activateTexPath>UI/Commands/NAT_CallAnomalyBoss</activateTexPath>

@@ -6,7 +6,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -14,7 +13,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -62,7 +60,7 @@ namespace NAT
 
 		public KnowledgeCategoryDef knowledgeCategory;
 
-		public float distanceToGetKnowledge = 1f;
+		public float distanceToGetKnowledge = 9.9f;
 
 		public SimpleCurve knowledgeFactorFromDistance = new SimpleCurve()
 		{
