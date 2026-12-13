@@ -14,6 +14,8 @@ namespace NAT
 	{
 		public int loadID;
 
+		public EntityTrackerDef def;//Can be null, not all trackers depend on it
+
 		public GameComponent_NewAnomalyThreats parent;
 
 		public virtual bool ShouldRemove => false;
@@ -21,7 +23,8 @@ namespace NAT
 		public virtual void ExposeData()
 		{
 			Scribe_Values.Look(ref loadID, "loadID", 0);
-		}
+            Scribe_Defs.Look(ref def, "def");
+        }
 
 		public virtual string GetUniqueLoadID()
 		{
@@ -37,7 +40,13 @@ namespace NAT
 		{
 
 		}
-	}
+
+        public virtual void PostGameLoaded(bool gameStart = false)
+		{
+
+		}
+
+    }
 
 	public class AnomalyBossTracker : EntityTracker
 	{

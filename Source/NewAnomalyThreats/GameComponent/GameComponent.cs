@@ -155,11 +155,24 @@ namespace NAT
 			}
 		}
 
-		public void PostGameLoaded()
+		public void PostGameLoaded(bool gameStart = false)
 		{
+			Log.Message("NAT_PostGameLoaded: " + gameStart);
 			NewAnomalyThreatsUtility.gameComp = this;
-			bossManager.InitBosses();
-			;
+            foreach (EntityTrackerDef entityTrackerDef in DefDatabase<EntityTrackerDef>.AllDefsListForReading)
+            {
+                if (!entityTrackers.Any(x => x.def == entityTrackerDef))
+                {
+                    EntityTracker obj = (EntityTracker)Activator.CreateInstance(entityTrackerDef.trackerClass);
+                    obj.def = entityTrackerDef;
+                    AddEntityTracker(obj);
+                }
+            }
+            for (int num = entityTrackers.Count - 1; num >= 0; num--)
+            {
+                entityTrackers[num].PostGameLoaded(gameStart);
+            }
+            bossManager.InitBosses();
 			foreach (RepeatedResearchProjectDef item in DefDatabase<RepeatedResearchProjectDef>.AllDefsListForReading)
 			{
 				if (repeatedResearch.TryGetValue(item, out int count))
@@ -182,7 +195,7 @@ namespace NAT
 		public override void StartedNewGame()
 		{
 			base.StartedNewGame();
-			PostGameLoaded();
+			PostGameLoaded(true);
 		}
 	}
 }
