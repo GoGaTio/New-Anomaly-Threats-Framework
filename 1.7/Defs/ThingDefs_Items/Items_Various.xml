@@ -109,4 +109,33 @@
     </comps>
   </ThingDef>
 
+  <ThingDef ParentName="NAT_AnomalousResourceBase">
+    <defName>NAT_PawnReflection</defName>
+    <label>sealed reflection</label>
+    <description>A dark tough metal. Many void archostructures are composed of it.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/NAT_Reflection</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>2</MarketValue>
+    </statBases>
+    <inspectorTabs>
+      <li>NAT.ITab_PawnReflection</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="NAT.CompProperties_PawnReflectionHolder">
+        <generatorForSpawn Class="NAT.PawnReflectionGenerator_Ancient">
+          <kindDef>Colonist</kindDef>
+          <yearsFromZeroOffsetRange>-6000~2000</yearsFromZeroOffsetRange>
+        </generatorForSpawn>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

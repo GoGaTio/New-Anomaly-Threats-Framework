@@ -8,7 +8,27 @@ using Verse;
 
 namespace NAT
 {
-	public class DamageWorker_Nail : DamageWorker_Stab
+    public class DamageWorker_Entropy : DamageWorker_AddInjury
+    {
+        public override DamageResult Apply(DamageInfo dinfo, Thing thing)
+        {
+			if(thing is Pawn pawn)
+			{
+				float value = pawn.GetStatValue(StatDefOf.IncomingDamageFactor);
+				if(value < 1f)
+				{
+					if(value <= 0f)
+					{
+						value = 0.000001f;
+                    }
+                    dinfo.SetAmount(dinfo.Amount / value);
+                }
+			}
+            return base.Apply(dinfo, thing);
+        }
+    }
+
+    public class DamageWorker_Nail : DamageWorker_Stab
 	{
 		public override DamageResult Apply(DamageInfo dinfo, Thing thing)
 		{

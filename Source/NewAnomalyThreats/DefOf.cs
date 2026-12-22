@@ -38,7 +38,11 @@ namespace NAT
 		public static DamageDef NociosphereVaporize;
 
 		public static TerrainDef SterileTile;
-	}
+
+		public static BackstoryDef UnknownChildhood;
+
+        public static BackstoryDef UnknownAdulthood;
+    }
 
 	[DefOf]
 	public static class NATDefOf
@@ -69,6 +73,8 @@ namespace NAT
 
 		public static ThingDef NAT_Bullet_Nail;
 
+		public static ThingDef NAT_Hangman;
+
         public static PawnKindDef NAT_Researcher;
 
 		public static JobDef NAT_Seal;
@@ -91,7 +97,9 @@ namespace NAT
 
 		public static HediffDef NAT_EmotionSuppression;
 
-		public static DutyDef NAT_BringAdditionalOfferingsForPsychicRitual;
+        public static HediffDef NAT_Rope;
+
+        public static DutyDef NAT_BringAdditionalOfferingsForPsychicRitual;
 
 		public static ThoughtDef NAT_ObeliskSuppression;
 

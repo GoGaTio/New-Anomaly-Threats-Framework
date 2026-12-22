@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using RimWorld.Planet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,7 +50,31 @@ namespace NAT
 		}
 	}
 
-	public class RoomPart_PreDoorThingDef : RoomPartDef
+    public class RoomPart_HangedResearcher : RoomPartWorker
+    {
+        public RoomPart_HangedResearcher(RoomPartDef def)
+            : base(def)
+        {
+        }
+
+        public override void FillRoom(Map map, LayoutRoom room, Faction faction, float threatPoints)
+        {
+            if (room.TryGetRandomCellInRoom(out var cell, 2, c => c.Standable(map)))
+            {
+                float age = 3001f + (6000f * Rand.ValueAsync(Find.TickManager.TicksGame));
+                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(NATDefOf.NAT_Researcher, null, PawnGenerationContext.NonPlayer, map.Tile, forceGenerateNewPawn: false, allowDead: true, allowDowned: true, canGeneratePawnRelations: true, mustBeCapableOfViolence: false, 1f, forceAddFreeWarmLayerIfNeeded: false, allowGay: true, allowPregnant: false, allowFood: false, allowAddictions: true, inhabitant: false, certainlyBeenInCryptosleep: false, forceRedressWorldPawnIfFormerColonist: false, worldPawnFactionDoesntMatter: false, 0f, 0f, null, 1f, null, null, null, null, null, null, null, null, null, null, null, null, forceNoIdeo: false, forceNoBackstory: false, forbidAnyTitle: false, forceDead: true, null, null, null, null, null, 0f, DevelopmentalStage.Adult, null, null, null, forceRecruitable: false, dontGiveWeapon: true, onlyUseForcedBackstories: false, -1, 0, false));
+                pawn.health.AddHediff(NATDefOf.NAT_Rope);
+                pawn.Corpse.Age = Mathf.RoundToInt(age * 60000f);
+                pawn.relations.hidePawnRelations = true;
+                pawn.Corpse.GetComp<CompRottable>().RotProgress += pawn.Corpse.Age;
+                Hangman hangman = (Hangman)ThingMaker.MakeThing(NATDefOf.NAT_Hangman);
+                hangman.InnerPawn = pawn;
+                GenPlace.TryPlaceThing(hangman, cell, map, ThingPlaceMode.Near);
+            }
+        }
+    }
+
+    public class RoomPart_PreDoorThingDef : RoomPartDef
 	{
 		public ThingDef thingDef;
 

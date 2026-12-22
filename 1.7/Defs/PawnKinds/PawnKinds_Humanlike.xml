@@ -37,6 +37,14 @@
       <li>PainCauser</li>
     </techHediffsDisallowTags>
     <initialResistanceRange>13~21</initialResistanceRange>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>Researcher</li>
+          <li>Scientist</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
   </PawnKindDef>
 
   <PawnKindDef ParentName="BasePlayerPawnKind">

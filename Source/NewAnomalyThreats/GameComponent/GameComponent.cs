@@ -72,7 +72,19 @@ namespace NAT
 			return null;
 		}
 
-		public T TryGetData<T>() where T : DataStorer
+        public EntityTracker TryGetEntityTracker(EntityTrackerDef def)
+        {
+            for (int i = 0; i < entityTrackers.Count; i++)
+            {
+                if (entityTrackers[i].def == def)
+                {
+                    return entityTrackers[i];
+                }
+            }
+            return null;
+        }
+
+        public T TryGetData<T>() where T : DataStorer
 		{
 			for (int i = 0; i < dataStorage.Count; i++)
 			{

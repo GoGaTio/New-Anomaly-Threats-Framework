@@ -337,19 +337,4 @@ namespace NAT
 			GUI.color = Color.white;
 		}
 	}
-
-	public class ITab_ContentsConverter : ITab_ContentsBase
-	{
-		
-
-		public Building_Converter Converter => SelThing as Building_Converter;
-
-		public override IList<Thing> container => Converter.GetDirectlyHeldThings().Concat(Converter.Comp.GetDirectlyHeldThings()).ToList();
-
-		public override bool IsVisible => true;
-
-		
-
-		
-	}
 }

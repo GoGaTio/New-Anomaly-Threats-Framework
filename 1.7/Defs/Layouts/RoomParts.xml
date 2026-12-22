@@ -6,6 +6,11 @@
     <workerClass>NAT.RoomPart_DeadResearcher</workerClass>
   </RoomPartDef>
 
+  <RoomPartDef>
+    <defName>NAT_HangedResearcher</defName>
+    <workerClass>NAT.RoomPart_HangedResearcher</workerClass>
+  </RoomPartDef>
+
   <RoomPart_ThingDef>
     <defName>NAT_CornerNailTurret</defName>
     <workerClass>RoomPart_CornerThing</workerClass>

@@ -11,7 +11,17 @@ using static Verse.PawnCapacityUtility;
 
 namespace NAT
 {
-	public interface ICapacityAffect
+    public interface IMentalBreakBlocker
+    {
+		bool BlocksMentalBreak(MentalStateDef stateDef);
+    }
+
+    public interface ISelectionOverride
+    {
+		object Override { get; }
+    }
+
+    public interface ICapacityAffect
 	{
 		float AffectCapacity(float level, HediffSet diffSet, PawnCapacityDef capacity, ref List<CapacityImpactor> impactors);
 	}

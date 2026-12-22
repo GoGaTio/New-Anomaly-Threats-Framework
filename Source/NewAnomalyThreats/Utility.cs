@@ -241,6 +241,51 @@ namespace NAT
             return false;
         }
 
+		private static PawnReflection buffer = new PawnReflection();
+
+        [DebugAction("NAT", null, false, false, false, false, false, 0, false, actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void GetReflectionFrom()
+        {
+            foreach(Thing item in UI.MouseCell().GetThingList(Find.CurrentMap)
+                        .ToList())
+                    {
+                if (item is Pawn pawn && pawn.RaceProps.Humanlike)
+                {
+                    buffer = new PawnReflection();
+                    buffer.TryCopyFromPawn(pawn);
+                    DebugActionsUtility.DustPuffFrom(item);
+                    break;
+                }
+                else if (item.TryGetComp(out CompPawnReflectionHolder comp))
+                {
+                    buffer = comp.reflection;
+                    DebugActionsUtility.DustPuffFrom(item);
+                    break;
+                }
+            }
+        }
+
+        [DebugAction("NAT", null, false, false, false, false, false, 0, false, actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void SetReflectionTo()
+        {
+            foreach (Thing item in UI.MouseCell().GetThingList(Find.CurrentMap)
+                        .ToList())
+            {
+                if (item is Pawn pawn && pawn.RaceProps.Humanlike)
+                {
+                    buffer.TryCopyToPawn(pawn);
+                    DebugActionsUtility.DustPuffFrom(item);
+                    break;
+                }
+				else if (item.TryGetComp(out CompPawnReflectionHolder comp))
+				{
+                    comp.reflection = buffer;
+                    DebugActionsUtility.DustPuffFrom(item);
+                    break;
+                }
+            }
+        }
+
         [DebugOutput("NAT", true)]
 		private static void NewAnomalyThreatsComponent()
 		{

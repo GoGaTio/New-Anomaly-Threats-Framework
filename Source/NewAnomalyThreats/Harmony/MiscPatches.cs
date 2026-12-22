@@ -6,7 +6,6 @@ using Ionic.Zlib;
 using JetBrains.Annotations;
 using KTrie;
 using LudeonTK;
-
 using RimWorld;
 using RimWorld.BaseGen;
 using RimWorld.IO;
@@ -14,7 +13,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using RimWorld.SketchGen;
 using RimWorld.Utility;
-
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -57,7 +55,35 @@ using static Verse.PawnCapacityUtility;
 
 namespace NAT
 {
-	[HarmonyPatch(typeof(MemoryUtility), "ClearAllMapsAndWorld")]
+    [HarmonyPatch(typeof(Selector), nameof(Selector.Select))]
+    public class Patch_Selector
+    {
+        [HarmonyPrefix]
+        public static void Prefix(ref object obj)
+        {
+            if (obj is ISelectionOverride source && source.Override != null)
+            {
+                obj = source.Override;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(MentalStateHandler), nameof(MentalStateHandler.TryStartMentalState))]
+    public class Patch_TryStartMentalState
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(MentalStateDef stateDef, ref bool __result, Pawn ___pawn)
+        {
+            if (___pawn is IMentalBreakBlocker blocker && blocker.BlocksMentalBreak(stateDef))
+            {
+                __result = false;
+                return false;
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(MemoryUtility), "ClearAllMapsAndWorld")]
 	public static class MemoryUtility_ClearAllMapsAndWorld
 	{
 		[HarmonyPostfix]

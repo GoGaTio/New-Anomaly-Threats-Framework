@@ -24,6 +24,30 @@
     </comps>
   </ThingDef>
 
+  <ThingDef>
+    <defName>NAT_Hangman</defName>
+    <label>hangman</label>
+    <thingClass>NAT.Hangman</thingClass>
+    <tickerType>Never</tickerType>
+    <category>Building</category>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <selectable>true</selectable>
+    <forceDebugSpawnable>true</forceDebugSpawnable>
+    <canInteractThroughCorners>false</canInteractThroughCorners>
+    <altitudeLayer>PawnState</altitudeLayer>
+    <pathCost>0</pathCost>
+    <blockWind>false</blockWind>
+    <useHitPoints>false</useHitPoints>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0</fillPercent>
+    <statBases>
+      <Beauty>-50</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <rotatable>true</rotatable>
+  </ThingDef>
+
   <ThingDef ParentName="SignalActionBase">
     <defName>NAT_SignalAction_Sightstealers</defName>
     <thingClass>NAT.SignalAction_Sightstealers</thingClass>

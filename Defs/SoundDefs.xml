@@ -19,4 +19,22 @@
     </subSounds>
   </SoundDef>
 
+  <SoundDef>
+    <defName>NAT_SplitterClank</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>NAT_SplitterClank</clipPath>
+          </li>
+        </grains>
+        <volumeRange>55~65</volumeRange>
+        <distRange>5~50</distRange>
+        <pitchRange>1.2</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
 </Defs>

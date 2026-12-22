@@ -179,4 +179,34 @@
     </comps>
   </HediffDef>
 
+  <HediffDef>
+    <defName>NAT_Rope</defName>
+    <label>rope</label>
+    <labelNoun>a flesh tentacle</labelNoun>
+    <description>A fleshy, muscled tentacle resembling a partial transformation into a fleshbeast. The tentacle is excellent at manipulation.\n\nThe flesh tentacle has its own neural structures and may become dangerous if removed.</description>
+    <defaultInstallPart>Neck</defaultInstallPart>
+    <stages>
+      <li>
+        <partEfficiencyOffset>-1</partEfficiencyOffset>
+      </li>
+    </stages>
+    <renderNodeProperties>
+      <li>
+        <texPath>Things/Pawn/NAT_Rope</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <rotDrawMode>Fresh, Rotting, Dessicated</rotDrawMode>
+        <useSkinShader>false</useSkinShader>
+        <useRottenColor>false</useRottenColor>
+        <shaderTypeDef>Transparent</shaderTypeDef>
+        <drawSize>1.5</drawSize>
+        <baseLayer>49</baseLayer>
+        <drawData>
+          <defaultData>
+            <layer>49</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
 </Defs>
