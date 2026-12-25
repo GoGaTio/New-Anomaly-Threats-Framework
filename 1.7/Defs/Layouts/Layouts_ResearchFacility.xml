@@ -68,7 +68,6 @@
       <NAT_DeadResearcher>0.1</NAT_DeadResearcher>
       <NAT_CornerNailTurret>0.2</NAT_CornerNailTurret>
       <NAT_DoorProximityDetector>0.1</NAT_DoorProximityDetector>
-      <NAT_HangedResearcher>1</NAT_HangedResearcher>
     </parts>
   </StructureLayoutDef>
 

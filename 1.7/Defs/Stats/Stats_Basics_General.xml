@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <StatDef>
+    <defName>NAT_CorporationSellValue</defName>
+    <label>honor value</label>
+    <description>The amount of honor your trader will earn for giving this to a tribute collector.</description>
+    <category>BasicsImportant</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>FloatMaxThree</toStringStyle>
+    <showIfUndefined>false</showIfUndefined>
+    <showIfModsLoaded><li>ludeon.rimworld.royalty</li></showIfModsLoaded>
+    <displayPriorityInCategory>2508</displayPriorityInCategory>
+  </StatDef>
+
+</Defs>

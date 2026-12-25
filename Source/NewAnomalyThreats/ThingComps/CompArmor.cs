@@ -112,8 +112,8 @@ namespace NAT
 			{
 				return;
 			}
-			Pawn pawn = parent as Pawn;
-			bool spawnedOrAnyParentSpawned = parent.SpawnedOrAnyParentSpawned;
+            Pawn pawn = parent as Pawn;
+            bool spawnedOrAnyParentSpawned = parent.SpawnedOrAnyParentSpawned;
 			if (spawnedOrAnyParentSpawned && pawn?.jobs != null)
 			{
 				Job job = pawn.CurJob;
@@ -219,23 +219,14 @@ namespace NAT
 						}
 					}
 				}
-				if (!absorbed && pawn != null)
-				{
-					float damage = dinfo.Amount * pawn.GetStatValue(StatDefOf.IncomingDamageFactor);
-					dinfo.SetAmount(damage);
-					pawn.records.AddTo(RecordDefOf.DamageTaken, damage);
-					if (dinfo.Instigator is Pawn pawn2)
-					{
-						pawn2.records.AddTo(RecordDefOf.DamageDealt, damage);
-					}
-					pawn.mindState.Notify_DamageTaken(dinfo);
-					pawn.GetLord()?.Notify_PawnDamaged(pawn, dinfo);
-					if (dinfo.Def.makesBlood && Rand.Chance(0.5f))
-					{
-						pawn.health.DropBloodFilth();
-					}
-				}
 			}
-		}
-	}
+        }
+        public static void PlayWoundedVoiceSound(DamageInfo dinfo, Pawn pawn)
+        {
+            if (!pawn.Dead && pawn.SpawnedOrAnyParentSpawned && dinfo.Def.ExternalViolenceFor(pawn))
+            {
+                LifeStageUtility.PlayNearestLifestageSound(pawn, (LifeStageAge lifeStage) => lifeStage.soundWounded, (GeneDef gene) => gene.soundWounded, (MutantDef mutantDef) => mutantDef.soundWounded);
+            }
+        }
+    }
 }

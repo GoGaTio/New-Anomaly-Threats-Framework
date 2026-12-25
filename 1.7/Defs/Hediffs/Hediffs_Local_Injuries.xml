@@ -4,7 +4,7 @@
   <HediffDef ParentName="InjuryBase">
     <defName>NAT_EntropyInjury</defName>
     <label>entropy blast</label>
-    <labelNoun>an entropy wound</labelNoun>
+    <labelNoun>an entropy blast wound</labelNoun>
     <description>A wound from an entropy effect.</description>
     <comps>
       <li Class="HediffCompProperties_TendDuration">
@@ -16,8 +16,8 @@
         <infectionChance>0.05</infectionChance>
       </li>
       <li Class="HediffCompProperties_GetsPermanent">
-        <permanentLabel>old energy bolt wound</permanentLabel>
-        <instantlyPermanentLabel>permanent energy bolt wound</instantlyPermanentLabel>
+        <permanentLabel>old entropy blast wound</permanentLabel>
+        <instantlyPermanentLabel>permanent entropy blast wound</instantlyPermanentLabel>
       </li>
     </comps>
     <injuryProps>

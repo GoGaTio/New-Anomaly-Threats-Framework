@@ -149,5 +149,50 @@
       </li>
     </comps>
   </ThingDef>
+
+  <ThingDef ParentName="NAT_AnomalousResourceBase">
+    <defName>NAT_VoidCondenser</defName>
+    <label>void condenser</label>
+    <description>A dark tough metal. Many void archostructures are composed of it.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <burnableByRecipe>false</burnableByRecipe>
+    <graphicData>
+      <texPath>Things/Item/NAT_VoidCondenser</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MarketValue>150</MarketValue>
+      <NAT_CorporationSellValue>10</NAT_CorporationSellValue>
+    </statBases>
+    <comps>
+      <li Class="NAT.CompProperties_ConverterSubject">
+        <allowByDefault>false</allowByDefault>
+        <ticksToConvert>10000</ticksToConvert>
+        <products>
+          <li>
+            <def>Shard</def>
+            <chance>0.2</chance>
+            <countRange>1</countRange>
+          </li>
+          <li>
+            <def>NAT_PainClot</def>
+            <chance>1</chance>
+            <countRange>1~3</countRange>
+          </li>
+          <li>
+            <def>NAT_VoidOil</def>
+            <countRange>2~3</countRange>
+          </li>
+          <li>
+            <def>NAT_DarkMetal</def>
+            <countRange>4~6</countRange>
+          </li>
+        </products>
+      </li>
+    </comps>
+  </ThingDef>
   
 </Defs>

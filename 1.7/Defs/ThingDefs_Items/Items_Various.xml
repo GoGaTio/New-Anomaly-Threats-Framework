@@ -110,13 +110,13 @@
   </ThingDef>
 
   <ThingDef ParentName="NAT_AnomalousResourceBase">
-    <defName>NAT_PawnReflection</defName>
+    <defName>NAT_PawnReflection_Void</defName>
     <label>sealed reflection</label>
     <description>A dark tough metal. Many void archostructures are composed of it.</description>
     <drawerType>MapMeshOnly</drawerType>
     <burnableByRecipe>false</burnableByRecipe>
     <graphicData>
-      <texPath>Things/Item/NAT_Reflection</texPath>
+      <texPath>Things/Item/NAT_PawnReflection_Void</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
     </graphicData>

@@ -158,4 +158,28 @@
     </floorTypes>
   </LayoutRoomDef>
 
+  <LayoutRoomDef>
+    <defName>NAT_AncientControlRoom</defName>
+    <isValidPlayerSpawnRoom>false</isValidPlayerSpawnRoom>
+    <minSingleRectWidth>8</minSingleRectWidth>
+    <minSingleRectHeight>8</minSingleRectHeight>
+    <areaSizeRange>64~150</areaSizeRange>
+    <requiresSingleRectRoom>true</requiresSingleRectRoom>
+    <canBeInMixedRoom>false</canBeInMixedRoom>
+    <roomContentsWorkerType>NAT.RoomContents_VaultStorageRoom</roomContentsWorkerType>
+    <prefabs>
+      <AncientDisplayBank_Edge>
+        <countPerTenEdgeCells>5</countPerTenEdgeCells>
+        <minMaxRange>2~8</minMaxRange>
+        <countRange>1~5</countRange>
+      </AncientDisplayBank_Edge>
+    </prefabs>
+    <parts>
+      <NAT_HangedResearcher>1</NAT_HangedResearcher>
+    </parts>
+    <floorTypes>
+      <li>AncientTile</li>
+    </floorTypes>
+  </LayoutRoomDef>
+
 </Defs>

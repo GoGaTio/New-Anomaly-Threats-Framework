@@ -20,7 +20,7 @@
     <label>entropy</label>
     <workerClass>NAT.DamageWorker_Entropy</workerClass>
     <externalViolence>true</externalViolence>
-    <deathMessage>{0} has been killed by an energy bolt.</deathMessage>
+    <deathMessage>{0} has been killed by an entropy blast.</deathMessage>
     <hediff>NAT_EntropyInjury</hediff>
     <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
     <impactSoundType>Electric</impactSoundType>
@@ -28,13 +28,6 @@
     <overkillPctToDestroyPart>0~0.7</overkillPctToDestroyPart>
     <isRanged>true</isRanged>
     <makesAnimalsFlee>true</makesAnimalsFlee>
-    <igniteChanceByTargetFlammability>
-      <points>
-        <li>(0, 0)</li>
-        <li>(1, 1)</li>
-      </points>
-    </igniteChanceByTargetFlammability>
-    <igniteCellChance>1</igniteCellChance>
     <buildingDamageFactorImpassable>4</buildingDamageFactorImpassable>
     <buildingDamageFactorPassable>2</buildingDamageFactorPassable>
     <plantDamageFactor>8</plantDamageFactor>
