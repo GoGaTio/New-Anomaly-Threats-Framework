@@ -15,13 +15,13 @@
     <combatLogRules>Damage_Smoke</combatLogRules>
   </DamageDef>
 
-  <DamageDef>
+  <DamageDef Name="NAT_EntropyDamage">
     <defName>NAT_Entropy</defName>
     <label>entropy</label>
     <workerClass>NAT.DamageWorker_Entropy</workerClass>
     <externalViolence>true</externalViolence>
     <deathMessage>{0} has been killed by an energy bolt.</deathMessage>
-    <hediff>EnergyBolt</hediff>
+    <hediff>NAT_EntropyInjury</hediff>
     <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
     <impactSoundType>Electric</impactSoundType>
     <!--<armorCategory>Sharp</armorCategory>-->
@@ -35,6 +35,26 @@
       </points>
     </igniteChanceByTargetFlammability>
     <igniteCellChance>1</igniteCellChance>
+    <buildingDamageFactorImpassable>4</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>2</buildingDamageFactorPassable>
+    <plantDamageFactor>8</plantDamageFactor>
+  </DamageDef>
+
+  <DamageDef ParentName="NAT_EntropyDamage">
+    <defName>NAT_EntropyExplosion</defName>
+    <isRanged>false</isRanged>
+    <workerClass>NAT.DamageWorker_EntropyExplosion</workerClass>
+    <explosionColorCenter>(0.993,0.3,0.6)</explosionColorCenter>
+    <explosionColorEdge>(0.993,0.226,0.48)</explosionColorEdge>
+    <buildingDamageFactorImpassable>8</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>4</buildingDamageFactorPassable>
+    <plantDamageFactor>16</plantDamageFactor>
+    <explosionHeatEnergyPerCell>20</explosionHeatEnergyPerCell>
+    <explosionCellFleck>Fleck_Vaporize</explosionCellFleck>
+    <minDamageToFragment>15</minDamageToFragment>
+    <soundExplosion>Explosion_Vaporize</soundExplosion>
+    <expolosionPropagationSpeed>0.6</expolosionPropagationSpeed>
+    <hasForcefulImpact>true</hasForcefulImpact>
   </DamageDef>
 
 </Defs>

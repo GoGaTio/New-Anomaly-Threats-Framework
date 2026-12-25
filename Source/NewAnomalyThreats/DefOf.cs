@@ -47,7 +47,9 @@ namespace NAT
 	[DefOf]
 	public static class NATDefOf
 	{
-		public static ThingDef NAT_SignalAction_Sightstealers;
+        public static EffecterDef NAT_EntropyHeatwave;
+
+        public static ThingDef NAT_SignalAction_Sightstealers;
 
 		public static ThingDef NAT_ContainmentDoor;
 
@@ -101,7 +103,9 @@ namespace NAT
 
         public static DutyDef NAT_BringAdditionalOfferingsForPsychicRitual;
 
-		public static ThoughtDef NAT_ObeliskSuppression;
+        public static DamageDef NAT_EntropyExplosion;
+
+        public static ThoughtDef NAT_ObeliskSuppression;
 
 		public static MentalBreakDef TerrifyingHallucinations;
 

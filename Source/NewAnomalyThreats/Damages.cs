@@ -26,6 +26,43 @@ namespace NAT
 			}
             return base.Apply(dinfo, thing);
         }
+
+        protected override void ApplySpecialEffectsToPart(Pawn pawn, float totalDamage, DamageInfo dinfo, DamageResult result)
+        {
+            base.ApplySpecialEffectsToPart(pawn, totalDamage, dinfo, result);
+            IEnumerable<BodyPartRecord> enumerable = dinfo.HitPart.GetDirectChildParts();
+            if (dinfo.HitPart.parent != null)
+            {
+                enumerable = enumerable.Concat(dinfo.HitPart.parent);
+                if (dinfo.HitPart.parent.parent != null)
+                {
+                    enumerable = enumerable.Concat(dinfo.HitPart.parent.GetDirectChildParts());
+                }
+            }
+            enumerable = enumerable.Where((BodyPartRecord target) => target != dinfo.HitPart && !target.def.conceptual && target.depth == BodyPartDepth.Outside && !pawn.health.hediffSet.PartIsMissing(target));
+            BodyPartRecord bodyPartRecord2 = enumerable.RandomElementWithFallback();
+            if (bodyPartRecord2 == null)
+            {
+                FinalizeAndAddInjury(pawn, ReduceDamageToPreserveOutsideParts(totalDamage, dinfo, pawn), dinfo, result);
+                return;
+            }
+            FinalizeAndAddInjury(pawn, ReduceDamageToPreserveOutsideParts(totalDamage * def.scratchSplitPercentage, dinfo, pawn), dinfo, result);
+            DamageInfo dinfo3 = dinfo;
+            dinfo3.SetHitPart(bodyPartRecord2);
+            FinalizeAndAddInjury(pawn, ReduceDamageToPreserveOutsideParts(totalDamage * def.scratchSplitPercentage, dinfo3, pawn), dinfo3, result);
+        }
+    }
+
+    public class DamageWorker_EntropyExplosion : DamageWorker_Entropy
+    {
+        public override void ExplosionStart(Explosion explosion, List<IntVec3> cellsToAffect)
+        {
+            base.ExplosionStart(explosion, cellsToAffect);
+            Effecter effecter = NATDefOf.NAT_EntropyHeatwave.Spawn();
+            effecter.scale = explosion.radius / 2.9f;
+            effecter.Trigger(new TargetInfo(explosion.Position, explosion.Map), TargetInfo.Invalid);
+            effecter.Cleanup();
+        }
     }
 
     public class DamageWorker_Nail : DamageWorker_Stab

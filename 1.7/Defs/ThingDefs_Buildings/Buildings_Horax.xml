@@ -136,7 +136,7 @@
       <addTopAltitudeBias>true</addTopAltitudeBias>
       <graphicClass>NAT.Graphic_EyedMachine</graphicClass>
       <shaderType>CutoutComplexBlend</shaderType>
-      <colorTwo>(1,0.45,0.15,1)</colorTwo>
+      <colorTwo>(0.993,0.226,0.48,1)</colorTwo>
     </graphicData>
     <comps>
       <li Class="NAT.CompProperties_EyedMachine">
@@ -145,6 +145,7 @@
         <aimMote>NAT_Mote_DecimatorAim</aimMote>
         <eyeOffset>(0,0,0.984)</eyeOffset>
         <warmUpTicks>900</warmUpTicks>
+        <damageDef>NAT_EntropyExplosion</damageDef>
         <cooldownTicksCurve>
           <points>
             <li>(10, 0)</li>
@@ -194,7 +195,7 @@
     </mote>
     <drawOffscreen>true</drawOffscreen>
     <graphicData>
-      <color>(1,0.3,0.1)</color>
+      <color>(0.993,0.226,0.48)</color>
       <texPath>Things/Mote/GraserBeam</texPath>
       <graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
       <shaderType>MoteBeam</shaderType>
@@ -296,8 +297,8 @@
   </ThingDef>
 
   <ThingDef ParentName="NAT_BaseHoraxTurret">
-    <defName>NAT_HoraxTurret_Spiker</defName>
-    <label>horax spiker</label>
+    <defName>NAT_HoraxTurret_Splitter</defName>
+    <label>horax splitter</label>
     <description>A rusted bioferrite piece shaped like a small automatic turret.</description>
     <graphicData>
       <texPath>Things/Building/NAT_HoraxTurret</texPath>
@@ -316,7 +317,7 @@
     </statBases>
     <building>
       <combatPower>200</combatPower>
-      <turretGunDef>NAT_Gun_HoraxTurret_Spiker</turretGunDef>
+      <turretGunDef>NAT_Gun_HoraxTurret_Splitter</turretGunDef>
       <turretBurstCooldownTime>3</turretBurstCooldownTime>
       <turretTopDrawSize>2</turretTopDrawSize>
       <turretTopOffset>(0, 0.23)</turretTopOffset>
@@ -324,12 +325,13 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseWeapon">
-    <defName>NAT_Gun_HoraxTurret_Spiker</defName>
+    <defName>NAT_Gun_HoraxTurret_Splitter</defName>
     <label>horax spiker</label>
     <description>A self-loading large-bore cannon designed to attach to a turret.</description>
     <graphicData>
-      <texPath>Things/Building/NAT_HoraxTurret_Spiker</texPath>
+      <texPath>Things/Building/NAT_Splitter_Turret</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2</drawSize>
     </graphicData>
     <destroyOnDrop>True</destroyOnDrop>
     <drawerType>RealtimeOnly</drawerType>
@@ -342,10 +344,10 @@
     </weaponClasses>
     <statBases>
       <AccuracyTouch>1</AccuracyTouch>
-      <AccuracyShort>0.72</AccuracyShort>
-      <AccuracyMedium>0.66</AccuracyMedium>
+      <AccuracyShort>0.70</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
       <AccuracyLong>0.5</AccuracyLong>
-      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
       <DeteriorationRate>0</DeteriorationRate>
       <Mass>40</Mass>
       <Flammability>0</Flammability>
@@ -353,15 +355,16 @@
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
-        <defaultProjectile>Bullet_Heatspike</defaultProjectile>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>NAT_Bullet_Entropy_Medium</defaultProjectile>
         <warmupTime>1</warmupTime>
-        <range>34.9</range>
-        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-        <burstShotCount>5</burstShotCount>
-        <soundCast>Heatspikes_Shot</soundCast>
-        <soundCastTail>Heatspikes_Tail</soundCastTail>
+        <range>39.9</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>NAT_SplitterShot_Heavy</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>12</muzzleFlashScale>
-        <defaultCooldownTime>2</defaultCooldownTime>
+        <defaultCooldownTime>4</defaultCooldownTime>
         <ai_ProjectileLaunchingIgnoresMeleeThreats>true</ai_ProjectileLaunchingIgnoresMeleeThreats>
       </li>
     </verbs>

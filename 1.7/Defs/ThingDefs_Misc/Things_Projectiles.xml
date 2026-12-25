@@ -33,12 +33,57 @@
       <damageAmountBase>30</damageAmountBase>
       <speed>110</speed>
     </projectile>
-    <comps>
-      <li Class="CompProperties_Glower">
-        <glowRadius>5</glowRadius>
-        <glowColor>(73,123,138,0)</glowColor>
-      </li>
-    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>NAT_Bullet_Entropy_Light</defName>
+    <label>entropy bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/NAT_EntropyBolt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.1</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>NAT_Entropy</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <speed>90</speed>
+      <stoppingPower>0</stoppingPower>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>NAT_Bullet_Entropy_Medium</defName>
+    <label>entropy bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/NAT_EntropyBolt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>NAT_Entropy</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <speed>110</speed>
+      <stoppingPower>0</stoppingPower>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>NAT_Bullet_Entropy_Heavy</defName>
+    <label>entropy bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/NAT_EntropyBolt</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>NAT_Entropy</damageDef>
+      <damageAmountBase>47</damageAmountBase>
+      <speed>130</speed>
+      <stoppingPower>0</stoppingPower>
+    </projectile>
   </ThingDef>
 
 </Defs>

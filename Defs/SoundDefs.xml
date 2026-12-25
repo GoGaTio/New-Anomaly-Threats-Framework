@@ -30,9 +30,45 @@
             <clipPath>NAT_SplitterClank</clipPath>
           </li>
         </grains>
-        <volumeRange>55~65</volumeRange>
+        <volumeRange>75~85</volumeRange>
         <distRange>5~50</distRange>
-        <pitchRange>1.2</pitchRange>
+        <pitchRange>0.85~1.1</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>NAT_SplitterShot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>NAT_SplitterShot</clipPath>
+          </li>
+        </grains>
+        <volumeRange>75~85</volumeRange>
+        <distRange>5~50</distRange>
+        <pitchRange>0.85~1.1</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>NAT_SplitterShot_Heavy</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>NAT_SplitterShot_Heavy</clipPath>
+          </li>
+        </grains>
+        <volumeRange>85~95</volumeRange>
+        <distRange>5~50</distRange>
+        <pitchRange>0.85~1.1</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
